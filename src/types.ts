@@ -1,4 +1,4 @@
-export type ThemeMode = 'dark' | 'light';
+export type ThemeMode = 'matrix' | 'dark' | 'light';
 
 export type TemplateId = 'blank' | 'ieee' | 'lab' | 'thesis' | 'beamer';
 

@@ -9,7 +9,7 @@ const STORE_META = 'meta';
 const LS_FALLBACK_KEY = 'texpad_prism_fallback_v1';
 
 export const DEFAULT_SETTINGS: AppSettings = {
-  theme: 'dark',
+  theme: 'matrix',
   previewDarkInvert: false,
   autoCompile: true,
   compileDebounceMs: 350,

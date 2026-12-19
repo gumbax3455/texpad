@@ -21,7 +21,6 @@ import {
   Plus,
   Search,
   Settings,
-  Share2,
   Trash2,
   Upload,
 } from 'lucide-react';
@@ -35,7 +34,6 @@ interface SidebarProps {
   storageUsedBytes: number;
   onSelectProject: (projectId: string) => void;
   onOpenNewProject: () => void;
-  onOpenShareExport: () => void;
   onRenameProject: (projectId: string) => void;
   onDuplicateProject: (projectId: string) => void;
   onDeleteProject: (projectId: string) => void;
@@ -61,7 +59,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
   storageUsedBytes,
   onSelectProject,
   onOpenNewProject,
-  onOpenShareExport,
   onRenameProject,
   onDuplicateProject,
   onDeleteProject,
@@ -257,13 +254,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   return (
     <aside className="sidebar-pane" aria-label="Project explorer">
-      {/* Top Header: Brand + Collapse */}
-      <div className="sidebar-brand-row">
-        <div className="brand-mark">
-          <span className="brand-dot" />
-          <span className="brand-name">TeXPad</span>
-          <span className="brand-badge">Prism</span>
-        </div>
+      {/* Top Header: Collapse */}
+      <div className="sidebar-brand-row sidebar-top-actions">
         <button
           type="button"
           className="icon-btn-sm"
@@ -348,15 +340,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
             onClick={onOpenNewProject}
           >
             <Plus size={14} /> New Project
-          </button>
-          <button
-            type="button"
-            className="btn-secondary btn-sm-icon"
-            title="Share & Export Project"
-            onClick={onOpenShareExport}
-          >
-            <Share2 size={14} />
-            <span>Share</span>
           </button>
         </div>
       </div>
@@ -668,17 +651,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </span>
         </button>
 
-        <div className="storage-meter">
-          <div className="storage-label-row">
-            <span className="storage-lbl">
-              <HardDrive size={12} /> Local Storage
-            </span>
-            <span className="storage-val">{formatBytes(storageUsedBytes)}</span>
+        {activeProject.academicMode && (
+          <div className="storage-meter">
+            <div className="storage-label-row">
+              <span className="storage-lbl">
+                <HardDrive size={12} /> Local Storage
+              </span>
+              <span className="storage-val">{formatBytes(storageUsedBytes)}</span>
+            </div>
+            <div className="storage-bar-track">
+              <div className="storage-bar-fill" style={{ width: `${storagePct}%` }} />
+            </div>
           </div>
-          <div className="storage-bar-track">
-            <div className="storage-bar-fill" style={{ width: `${storagePct}%` }} />
-          </div>
-        </div>
+        )}
 
         <button type="button" className="settings-footer-btn" onClick={onOpenSettings}>
           <Settings size={14} />

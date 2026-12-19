@@ -224,14 +224,32 @@ const flashLineField = StateField.define<DecorationSet>({
 });
 
 function buildEditorTheme(theme: ThemeMode, fontSize: number) {
-  const isDark = theme === 'dark';
+  const isLight = theme === 'light';
+  const isMatrix = theme === 'matrix';
+  const isDark = !isLight;
+
+  const editorBg = isLight ? '#ffffff' : isMatrix ? '#0d1310' : '#111114';
+  const editorText = isLight ? '#132019' : isMatrix ? '#e3ede7' : '#e6e6eb';
+  const gutterBg = isLight ? '#f4f8f5' : isMatrix ? '#0b100d' : '#0d0d10';
+  const gutterText = isLight ? '#7b9285' : isMatrix ? '#546b5e' : '#63636e';
+  const gutterBorder = isLight ? '#dce7e0' : isMatrix ? '#1e2b24' : '#25252b';
+  const activeGutterBg = isLight ? '#e4efe9' : isMatrix ? '#14241c' : '#1b1b20';
+  const activeGutterText = isLight ? '#145338' : isMatrix ? '#9fd8ba' : '#a1a1aa';
+  const activeLineBg = isLight
+    ? 'rgba(20, 83, 56, 0.05)'
+    : isMatrix
+    ? 'rgba(34, 139, 91, 0.08)'
+    : 'rgba(255, 255, 255, 0.035)';
+  const tooltipBg = isLight ? '#ffffff' : isMatrix ? '#141c18' : '#18181c';
+  const tooltipBorder = isLight ? '#c9dbd1' : isMatrix ? '#25382e' : '#2c2c34';
+
   return EditorView.theme(
     {
       '&': {
         height: '100%',
         fontSize: `${fontSize}px`,
-        backgroundColor: isDark ? '#0d1310' : '#ffffff',
-        color: isDark ? '#e3ede7' : '#132019',
+        backgroundColor: editorBg,
+        color: editorText,
       },
       '.cm-scroller': {
         fontFamily: "'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace",
@@ -243,17 +261,17 @@ function buildEditorTheme(theme: ThemeMode, fontSize: number) {
         caretColor: '#2ea86f',
       },
       '.cm-gutters': {
-        backgroundColor: isDark ? '#0b100d' : '#f4f8f5',
-        color: isDark ? '#546b5e' : '#7b9285',
-        borderRight: `1px solid ${isDark ? '#1e2b24' : '#dce7e0'}`,
+        backgroundColor: gutterBg,
+        color: gutterText,
+        borderRight: `1px solid ${gutterBorder}`,
         paddingRight: '4px',
       },
       '.cm-activeLineGutter': {
-        backgroundColor: isDark ? '#14241c' : '#e4efe9',
-        color: isDark ? '#9fd8ba' : '#145338',
+        backgroundColor: activeGutterBg,
+        color: activeGutterText,
       },
       '.cm-activeLine': {
-        backgroundColor: isDark ? 'rgba(34, 139, 91, 0.08)' : 'rgba(20, 83, 56, 0.05)',
+        backgroundColor: activeLineBg,
       },
       '&.cm-focused .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection': {
         backgroundColor: isDark ? 'rgba(46, 168, 111, 0.25)' : 'rgba(34, 139, 91, 0.18)',
@@ -268,8 +286,8 @@ function buildEditorTheme(theme: ThemeMode, fontSize: number) {
         transition: 'background-color 0.6s ease',
       },
       '.cm-tooltip.cm-tooltip-autocomplete': {
-        backgroundColor: isDark ? '#141c18' : '#ffffff',
-        border: `1px solid ${isDark ? '#25382e' : '#c9dbd1'}`,
+        backgroundColor: tooltipBg,
+        border: `1px solid ${tooltipBorder}`,
         borderRadius: '8px',
         boxShadow: '0 10px 30px rgba(0, 0, 0, 0.28)',
       },
@@ -278,9 +296,9 @@ function buildEditorTheme(theme: ThemeMode, fontSize: number) {
         color: '#ffffff',
       },
       '.cm-panels': {
-        backgroundColor: isDark ? '#121a16' : '#f1f6f3',
-        color: isDark ? '#dce8e1' : '#132019',
-        borderBottom: `1px solid ${isDark ? '#223229' : '#d2e0d8'}`,
+        backgroundColor: 'var(--bg-elevated)',
+        color: 'var(--text-primary)',
+        borderBottom: '1px solid var(--border)',
       },
       '.cm-searchMatch': {
         backgroundColor: 'rgba(234, 179, 8, 0.28)',
@@ -494,7 +512,7 @@ export const CodeMirrorEditor = React.forwardRef<EditorHandle, CodeMirrorEditorP
           ]),
           themeCompartment.of(buildEditorTheme(theme, fontSize)),
           syntaxCompartment.of(
-            syntaxHighlighting(theme === 'dark' ? darkHighlightStyle : lightHighlightStyle)
+            syntaxHighlighting(theme === 'light' ? lightHighlightStyle : darkHighlightStyle)
           ),
           langCompartment.of(kind === 'bib' ? bibtexLanguage : latexLanguage),
           wrapCompartment.of(wordWrap ? EditorView.lineWrapping : []),
@@ -547,7 +565,7 @@ export const CodeMirrorEditor = React.forwardRef<EditorHandle, CodeMirrorEditorP
         effects: [
           themeCompartment.reconfigure(buildEditorTheme(theme, fontSize)),
           syntaxCompartment.reconfigure(
-            syntaxHighlighting(theme === 'dark' ? darkHighlightStyle : lightHighlightStyle)
+            syntaxHighlighting(theme === 'light' ? lightHighlightStyle : darkHighlightStyle)
           ),
           langCompartment.reconfigure(kind === 'bib' ? bibtexLanguage : latexLanguage),
           wrapCompartment.reconfigure(wordWrap ? EditorView.lineWrapping : []),

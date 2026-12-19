@@ -135,7 +135,7 @@ export function App() {
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.theme = settings.theme;
-    root.style.colorScheme = settings.theme;
+    root.style.colorScheme = settings.theme === 'light' ? 'light' : 'dark';
   }, [settings.theme]);
 
   const activeProject = useMemo(
@@ -784,7 +784,6 @@ export function App() {
                   storageUsedBytes={storageStats.totalBytes}
                   onSelectProject={(id) => updateSettings({ activeProjectId: id })}
                   onOpenNewProject={() => setModal({ type: 'newProject' })}
-                  onOpenShareExport={() => setModal({ type: 'shareExport' })}
                   onRenameProject={(id) => {
                     const p = projects.find((pr) => pr.id === id);
                     if (p) setModal({ type: 'renameProject', projectId: id, initial: p.name });

@@ -73,23 +73,30 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <div className="setting-info">
               <div className="setting-label">Workspace Color Theme</div>
               <div className="setting-desc">
-                Switch between sleek dark green slate mode and crisp light emerald mode.
+                Choose between Light, Matrix Green, or neutral Dark mode.
               </div>
             </div>
-            <div className="segmented-ctrl">
-              <button
-                type="button"
-                className={settings.theme === 'dark' ? 'active' : ''}
-                onClick={() => onUpdateSettings({ theme: 'dark' })}
-              >
-                <Moon size={13} /> Dark
-              </button>
+            <div className="segmented-ctrl" role="radiogroup" aria-label="Workspace color theme">
               <button
                 type="button"
                 className={settings.theme === 'light' ? 'active' : ''}
                 onClick={() => onUpdateSettings({ theme: 'light' })}
               >
                 <Sun size={13} /> Light
+              </button>
+              <button
+                type="button"
+                className={settings.theme === 'matrix' ? 'active' : ''}
+                onClick={() => onUpdateSettings({ theme: 'matrix' })}
+              >
+                Matrix Green
+              </button>
+              <button
+                type="button"
+                className={settings.theme === 'dark' ? 'active' : ''}
+                onClick={() => onUpdateSettings({ theme: 'dark' })}
+              >
+                <Moon size={13} /> Dark
               </button>
             </div>
           </div>
@@ -147,10 +154,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <div className="settings-card-head">
             <Cpu size={16} />
             <h2>Client-Side Rendering Engine</h2>
-          </div>
-
-          <div className="engine-notice">
-            <strong>Zero-Backend Notice:</strong> Preview uses a 100% client-side <strong>KaTeX + HTML pagination</strong> engine running locally in your browser rather than a server-side TeXLive compiler. No files or text ever leave your device.
           </div>
 
           <div className="setting-row">
@@ -295,30 +298,34 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <h2>Browser Persistence & Storage</h2>
           </div>
 
-          <div className="storage-breakdown">
-            <div className="sb-stat">
-              <span className="sb-lbl">Backend</span>
-              <strong>{storageBackend === 'indexeddb' ? 'IndexedDB' : 'localStorage Fallback'}</strong>
-            </div>
-            <div className="sb-stat">
-              <span className="sb-lbl">Projects</span>
-              <strong>{projectCount}</strong>
-            </div>
-            <div className="sb-stat">
-              <span className="sb-lbl">Snapshots</span>
-              <strong>{snapshotCount}</strong>
-            </div>
-            <div className="sb-stat">
-              <span className="sb-lbl">Total Used</span>
-              <strong>{formatBytes(storageStats.totalBytes)}</strong>
-            </div>
-          </div>
+          {activeProject.academicMode && (
+            <>
+              <div className="storage-breakdown">
+                <div className="sb-stat">
+                  <span className="sb-lbl">Backend</span>
+                  <strong>{storageBackend === 'indexeddb' ? 'IndexedDB' : 'localStorage Fallback'}</strong>
+                </div>
+                <div className="sb-stat">
+                  <span className="sb-lbl">Projects</span>
+                  <strong>{projectCount}</strong>
+                </div>
+                <div className="sb-stat">
+                  <span className="sb-lbl">Snapshots</span>
+                  <strong>{snapshotCount}</strong>
+                </div>
+                <div className="sb-stat">
+                  <span className="sb-lbl">Total Used</span>
+                  <strong>{formatBytes(storageStats.totalBytes)}</strong>
+                </div>
+              </div>
 
-          <div className="storage-sub-grid">
-            <span>Source Files: {formatBytes(storageStats.filesBytes)}</span>
-            <span>Uploaded Assets: {formatBytes(storageStats.assetsBytes)}</span>
-            <span>Snapshot History: {formatBytes(storageStats.snapshotsBytes)}</span>
-          </div>
+              <div className="storage-sub-grid">
+                <span>Source Files: {formatBytes(storageStats.filesBytes)}</span>
+                <span>Uploaded Assets: {formatBytes(storageStats.assetsBytes)}</span>
+                <span>Snapshot History: {formatBytes(storageStats.snapshotsBytes)}</span>
+              </div>
+            </>
+          )}
 
           <div className="setting-row danger-zone">
             <div className="setting-info">
